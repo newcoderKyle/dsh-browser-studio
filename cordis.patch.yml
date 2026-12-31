@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-browser-studio
+      name: '@local/dsh-browser-studio'
