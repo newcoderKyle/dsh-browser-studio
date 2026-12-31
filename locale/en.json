@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Browser Studio",
+    "description": "Annotate page elements and edit their styles in the right-sidebar browser: choose “Page notes” in the browser toolbar, pick an element, add a comment, and live-preview changes to text color, background, opacity, font, size, weight, radius, and padding. Notes attach to the current conversation composer as compact chips; sending the message passes the selector, comment, and style changes to the model, and “Clear page notes” removes all notes for the current page. Click the browser’s existing fullscreen button to open a draggable, resizable liquid-glass floating chat window that can collapse to its composer or minimize to a button, reusing the session’s single native conversation and composer. DSH Desktop (macOS) only; elements in cross-origin iframes are not supported. Notes and window geometry are stored locally.",
+    "detail": "docs/DETAIL.md"
+  }
+}
