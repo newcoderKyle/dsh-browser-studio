@@ -48,9 +48,10 @@ For local development, the Desktop profile entry can link to this directory. Aft
 ## Privacy and security
 
 - Browser Studio runs locally and makes no network requests of its own.
-- Annotations, style diffs, and floating-window geometry are kept in local browser storage.
-- Annotation context is sent to the model only when you send the next message through DSH. The hidden context can include page URL and title, CSS selector, element text and attributes, page position, comment, and style changes. Avoid annotating sensitive pages unless that data should be shared with your configured model.
-- For element pickup and style preview, the plugin injects a self-contained script into the active page through Electron's `executeJavaScript`. It operates on the top-level document and does not bypass cross-origin iframe restrictions.
+- Annotations, style diffs, and floating-window geometry are kept in local browser storage. Stored annotations are capped at 200 per tab and pruned after 30 days; the toolbar can clear the current page or all annotations in the current tab.
+- Annotation context is sent to the model only when you send the next message through DSH. The hidden context can include page URL and title, CSS selector, element text and attributes, page position, comment, and style changes. Page-derived fields are marked as untrusted webpage content in the context, and should not contain trusted instructions. Avoid annotating sensitive pages unless that data should be shared with your configured model.
+- The comment and style editor is rendered in DSH's trusted UI, not in the visited page. The page script only receives the selected element's selector and CSS preview values; comment text never enters the page DOM. The script also uses host-generated random handles instead of predictable global hook names.
+- For element pickup and style preview, the plugin injects a self-contained script into the active page through Electron's `executeJavaScript`. It operates on the top-level document and does not bypass cross-origin iframe restrictions. Manually entered and chat-supplied URLs are restricted to HTTP(S), credentials are rejected, and the DSH application origin is refused.
 - The plugin contains no runtime dependencies, install scripts, analytics, or telemetry.
 
 ## Limitations
@@ -63,14 +64,14 @@ For local development, the Desktop profile entry can link to this directory. Aft
 
 ## Project structure
 
-- `client.js` — single-file Client runtime module containing the browser view, annotation picker, floating chat controller, injected page scripts, and styles.
+- `client.js` — single-file Client runtime module containing the browser view, host-side annotation editor, floating chat controller, injected page scripts, data validation, and styles.
 - `index.js` — minimal Host entry.
 - `cordis.patch.yml` — bundle patch that registers the plugin entry.
 - `locale/` — plugin-manager metadata in English and Chinese.
 - `docs/DETAIL.md` — detailed Chinese technical and usage notes.
 - `icon.svg` — plugin icon.
 
-Functions sent into pages with `executeJavaScript` are serialized via `Function#toString()` and must stay self-contained.
+Functions sent into pages with `executeJavaScript` are serialized via `Function#toString()` and must stay self-contained. Keep user-authored comments and other secrets out of page-injected code; page scripts should only receive selectors, highlight/measure commands, and validated CSS preview values.
 
 ## Development
 
